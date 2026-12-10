@@ -23,4 +23,5 @@ public interface EnrollmentRepository extends JpaRepository<Enrollment, Long> {
     @Query("SELECT e FROM Enrollment e JOIN FETCH e.workshop JOIN FETCH e.user " +
            "WHERE e.workshop.id = :workshopId ORDER BY e.enrolledAt")
     List<Enrollment> findByWorkshopIdWithDetails(@Param("workshopId") Long workshopId);
+
 }
