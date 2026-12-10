@@ -161,3 +161,6 @@ campustech-hub/
 ## Uso de inteligencia artificial
 
 El registro de modelos, prompts, archivos intervenidos y validaciones está en [AI_USAGE.md](AI_USAGE.md).
+
+<img width="1460" height="1057" alt="image" src="https://github.com/user-attachments/assets/4f502797-0ba5-4f22-8e26-9e6682152cc0" />
+
