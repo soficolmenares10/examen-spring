@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusTech Hub</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <main>
+    <section id="login" class="login-wrapper" aria-labelledby="login-title">
+      <div class="login-card">
+        <h1 id="login-title">CampusTech Hub</h1>
+        <p id="login-alert" class="alert hidden" role="status"></p>
+        <form id="login-form" method="post">
+          <div class="form-group">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+          </div>
+          <button class="btn btn-primary" type="submit" disabled>Iniciar sesión</button>
+        </form>
+      </div>
+    </section>
+    <section id="workspace" class="hidden" aria-label="Panel de CampusTech Hub">
+      <header class="navbar">
+        <span class="navbar-brand">CampusTech Hub</span>
+        <div class="navbar-user">
+          <span id="current-user"></span>
+          <button id="logout" class="btn btn-secondary" type="button">Cerrar sesión</button>
+        </div>
+      </header>
+      <div class="container">
+        <p id="workspace-alert" class="alert hidden" role="status"></p>
+        <nav id="navigation" class="tabs" aria-label="Secciones"></nav>
+        <section id="catalog" aria-labelledby="catalog-title">
+          <div class="row">
+            <h1 id="catalog-title">Talleres</h1>
+            <button id="new-workshop" class="btn btn-primary hidden" type="button">Crear taller</button>
+          </div>
+          <form id="catalog-filters" class="row mt mb">
+            <div class="form-group">
+              <label for="filter-status">Estado</label>
+              <select id="filter-status" name="status"></select>
+            </div>
+            <div class="form-group">
+              <label for="filter-category">Categoría</label>
+              <input id="filter-category" name="category" maxlength="80">
+            </div>
+            <button class="btn btn-primary" type="submit">Filtrar</button>
+            <button class="btn btn-secondary" type="reset">Limpiar filtros</button>
+          </form>
+          <div id="workshop-list" class="grid" aria-live="polite"></div>
+        </section>
+        <section id="enrollments" class="hidden" aria-labelledby="enrollments-title">
+          <h1 id="enrollments-title">Mis inscripciones</h1>
+          <div id="enrollment-list" class="grid mt" aria-live="polite"></div>
+        </section>
+        <section id="users" class="hidden" aria-labelledby="users-title">
+          <h1 id="users-title">Crear usuario</h1>
+          <form id="user-form" class="card mt">
+            <div class="form-group">
+              <label for="user-name">Nombre</label>
+              <input id="user-name" name="name" maxlength="120" required>
+            </div>
+            <div class="form-group">
+              <label for="user-email">Correo electrónico</label>
+              <input id="user-email" name="email" type="email" maxlength="254" required>
+            </div>
+            <div class="form-group">
+              <label for="user-password">Contraseña</label>
+              <input id="user-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+            </div>
+            <div class="form-group">
+              <label for="user-role">Rol</label>
+              <select id="user-role" name="role" required>
+                <option value="USER">Usuario</option>
+                <option value="ADMIN">Administrador</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Crear cuenta</button>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+  <dialog id="workshop-dialog" class="modal" aria-labelledby="workshop-dialog-title">
+    <header class="modal-header">
+      <h2 id="workshop-dialog-title"></h2>
+      <button class="btn btn-secondary close-dialog" type="button">Cerrar</button>
+    </header>
+    <p class="alert hidden" role="status"></p>
+    <form id="workshop-form">
+      <div class="form-group">
+        <label for="workshop-title">Título</label>
+        <input id="workshop-title" name="title" maxlength="150" required>
+
+        <label for="workshop-mentor">Nombre del mentor</label>
+        <input id="workshop-mentor" name="mentorName" maxlength="120" required>
+      </div>
+      <div class="form-group">
+        <label for="workshop-description">Descripción</label>
+        <textarea id="workshop-description" name="description" maxlength="1000"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="workshop-category">Categoría</label>
+        <input id="workshop-category" name="category" maxlength="80" required>
+      </div>
+      <div class="form-group">
+        <label for="workshop-date">Fecha de inicio</label>
+        <input id="workshop-date" name="startDate" type="datetime-local" step="1" required>
+      </div>
+      <div class="form-group">
+        <label for="workshop-capacity">Capacidad máxima</label>
+        <input id="workshop-capacity" name="maxCapacity" type="number" min="1" max="2147483647" required>
+      </div>
+      <button class="btn btn-primary" type="submit">Guardar taller</button>
+    </form>
+    <form id="status-form">
+      <div class="form-group">
+        <label for="workshop-status">Nuevo estado</label>
+        <select id="workshop-status" name="status"></select>
+      </div>
+      <button class="btn btn-primary" type="submit">Guardar estado</button>
+    </form>
+    <div id="workshop-attendees" aria-live="polite"></div>
+  </dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

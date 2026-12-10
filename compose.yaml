@@ -1,0 +1,46 @@
+name: campustech-hub
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: campustech
+      POSTGRES_USER: "${DB_USER:-campustech_app}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Configura DB_PASSWORD en backend/.env}"
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 10s
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/campustech
+      DB_USER: "${DB_USER:-campustech_app}"
+      DB_PASSWORD: "${DB_PASSWORD:?Configura DB_PASSWORD en backend/.env}"
+      JWT_SECRET: "${JWT_SECRET:?Configura JWT_SECRET en backend/.env}"
+      JWT_EXPIRATION_MS: "${JWT_EXPIRATION_MS:-86400000}"
+      ADMIN_NAME: "${ADMIN_NAME:-Administrador}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-admin@campustech.com}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Configura ADMIN_PASSWORD en backend/.env}"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frontend:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:5500:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+
+volumes:
+  postgres_data:
