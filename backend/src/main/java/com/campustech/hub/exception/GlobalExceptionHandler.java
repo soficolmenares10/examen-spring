@@ -81,10 +81,4 @@ public class GlobalExceptionHandler {
         log.error("Error no controlado en {}", req.getRequestURI(), ex);   // el stack trace solo va al log
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno del servidor", req);
     }
-
-    private ResponseEntity<ErrorResponse> build(HttpStatus status, String message, HttpServletRequest req) {
-        ErrorResponse body = new ErrorResponse(LocalDateTime.now(), status.value(),
-                status.getReasonPhrase(), message, req.getRequestURI());
-        return ResponseEntity.status(status).body(body);
-    }
-}
+    
